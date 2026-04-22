@@ -1,0 +1,16 @@
+name = "mikrotik-oauth-worker"
+main = "src/index.js"
+compatibility_date = "2026-04-22"
+
+[vars]
+WORKER_BASE_URL = "https://mikrotik-oauth-worker.<your-subdomain>.workers.dev"
+GOOGLE_CLIENT_ID = "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com"
+ALLOWED_DOMAIN = ""
+MIKROTIK_BASE_URL = "https://your-mikrotik-public-host-or-ip"
+MIKROTIK_HOTSPOT_PROFILE = "oauth-profile"
+
+# Set these as secrets, not plain vars:
+# wrangler secret put GOOGLE_CLIENT_SECRET
+# wrangler secret put STATE_SECRET
+# wrangler secret put MIKROTIK_USER
+# wrangler secret put MIKROTIK_PASS

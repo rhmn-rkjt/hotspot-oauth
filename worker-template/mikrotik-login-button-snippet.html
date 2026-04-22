@@ -1,0 +1,26 @@
+<!-- Place this script in MikroTik login.html -->
+<script>
+  (function () {
+    const WORKER_BASE_URL = "https://mikrotik-oauth-worker.<your-subdomain>.workers.dev";
+
+    function buildGoogleLoginUrl() {
+      const authStart = new URL(WORKER_BASE_URL + "/auth/start");
+
+      // MikroTik template variables are replaced on the router side.
+      authStart.searchParams.set("link-login-only", "$(link-login-only)");
+      authStart.searchParams.set("dst", "$(link-orig-esc)");
+      authStart.searchParams.set("link-orig-esc", "$(link-orig-esc)");
+      authStart.searchParams.set("mac-esc", "$(mac-esc)");
+      authStart.searchParams.set("ip-esc", "$(ip)");
+
+      return authStart.toString();
+    }
+
+    window.startGoogleHotspotLogin = function startGoogleHotspotLogin() {
+      window.location.href = buildGoogleLoginUrl();
+    };
+  })();
+</script>
+
+<!-- Example button -->
+<button type="button" onclick="startGoogleHotspotLogin()">Login with Google</button>
